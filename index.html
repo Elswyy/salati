@@ -60,7 +60,7 @@
         <div class="chips" id="chips" role="group" aria-label="المدينة"></div>
       </section>
 
-      <section class="group">
+      <section class="group" id="install-section">
         <h2 class="group-label">على شاشتك</h2>
         <p class="p">تقدر تثبت «صلاتي» على شاشة الموبايل، وتفتحها بضغطة من غير شريط المتصفح، زي أي تطبيق.</p>
         <p class="p">١. افتح الرابط في كروم.</p>
@@ -69,6 +69,7 @@
         <p class="p">٤. اضغط «تثبيت».</p>
         <button class="copy" id="copy" type="button">انسخ الرابط</button>
       </section>
+      <script>if (/SalatiApp/i.test(navigator.userAgent)) { var s = document.getElementById('install-section'); if (s && s.parentNode) s.parentNode.removeChild(s); }</script>
 
       <aside class="callout">
         <span class="callout-title">الصوت</span>
