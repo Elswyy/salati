@@ -1,4 +1,4 @@
-const CACHE = 'salati-v1';
+const CACHE = 'salati-v2';
 
 const SHELL = [
     './',
@@ -8,6 +8,8 @@ const SHELL = [
     './prayer.js',
     './manifest.webmanifest',
     './backdrop.jpg',
+    './adhan.mp3',
+    './ayah.mp3',
     './amiri-700.woff2',
     './cairo-400.woff2',
     './cairo-600.woff2',

@@ -35,6 +35,11 @@ const el = {
     caption: document.getElementById('caption'),
     chips: document.getElementById('chips'),
     copy: document.getElementById('copy'),
+    adhanAudio: document.getElementById('adhan-audio'),
+    ayahAudio: document.getElementById('ayah-audio'),
+    adhanBtn: document.getElementById('adhan-btn'),
+    ayahBtn: document.getElementById('ayah-btn'),
+    warn: document.getElementById('sound-warn'),
 };
 
 function clock(ms) {
@@ -75,6 +80,77 @@ function city() {
     return CITIES.find((c) => c.id === cityId) || CITIES[0];
 }
 
+/* ---------- sound ---------- */
+
+let soundReady = false;
+let needsTap = false;
+let playedStamp = '';
+let preStamp = '';
+let lastTick = 0;
+
+function showWarn(show) {
+    needsTap = show;
+    el.warn.hidden = !show;
+}
+
+function unlockSound() {
+    soundReady = true;
+    showWarn(false);
+}
+
+['pointerdown', 'touchstart', 'keydown', 'wheel'].forEach((name) => {
+    document.addEventListener(name, unlockSound, { once: true, passive: true });
+});
+
+function stopAll() {
+    [el.adhanAudio, el.ayahAudio].forEach((audio) => {
+        if (!audio) return;
+        audio.pause();
+        audio.currentTime = 0;
+    });
+}
+
+function playCue(kind) {
+    const audio = kind === 'adhan' ? el.adhanAudio : el.ayahAudio;
+    if (!audio) return;
+    stopAll();
+    audio.muted = false;
+    const attempt = audio.play();
+    if (attempt && typeof attempt.catch === 'function') {
+        attempt.catch(() => {
+            soundReady = false;
+            showWarn(true);
+        });
+    }
+}
+
+el.adhanAudio.addEventListener('play', () => { el.adhanBtn.textContent = 'أوقف الأذان'; });
+el.adhanAudio.addEventListener('pause', () => { el.adhanBtn.textContent = 'اسمع الأذان'; });
+el.adhanAudio.addEventListener('ended', () => { el.adhanBtn.textContent = 'اسمع الأذان'; });
+el.ayahAudio.addEventListener('play', () => { el.ayahBtn.textContent = 'أوقف الآية'; });
+el.ayahAudio.addEventListener('pause', () => { el.ayahBtn.textContent = 'اسمع الآية'; });
+el.ayahAudio.addEventListener('ended', () => { el.ayahBtn.textContent = 'اسمع الآية'; });
+
+el.adhanBtn.addEventListener('click', () => {
+    if (!el.adhanAudio.paused) {
+        el.adhanAudio.pause();
+        el.adhanAudio.currentTime = 0;
+        return;
+    }
+    playCue('adhan');
+});
+
+el.ayahBtn.addEventListener('click', () => {
+    if (!el.ayahAudio.paused) {
+        el.ayahAudio.pause();
+        el.ayahAudio.currentTime = 0;
+        return;
+    }
+    playCue('ayah');
+});
+
+/* ---------- city picker ---------- */
+
 function buildChips() {
     el.chips.innerHTML = '';
     CITIES.forEach((c) => {
@@ -96,7 +172,7 @@ function buildChips() {
     });
 }
 
-let rowCache = { key: null, items: [] };
+let rowCache = { key: null, items: [], times: null };
 
 function renderRows(force) {
     const now = new Date();
@@ -129,6 +205,39 @@ function renderRows(force) {
     return items;
 }
 
+/* ---------- the clock ---------- */
+
+function checkCues(nowMs, today, items) {
+    const previous = lastTick;
+    lastTick = nowMs;
+    if (!previous) return;
+
+    const before = items.find((item) => {
+        const at = item.at.getTime() - 600000;
+        return at > previous && at <= nowMs;
+    });
+    if (before && nowMs - (before.at.getTime() - 600000) <= 120000) {
+        const stamp = `${today}|pre|${before.key}`;
+        if (preStamp !== stamp) {
+            preStamp = stamp;
+            if (soundReady) playCue('ayah');
+            else showWarn(true);
+        }
+    }
+
+    const due = items.find((item) => item.at.getTime() > previous && item.at.getTime() <= nowMs);
+    if (!due) return;
+    if (nowMs - due.at.getTime() > 120000) return;
+    const stamp = `${today}|${due.key}`;
+    if (playedStamp === stamp) return;
+    playedStamp = stamp;
+    if (!soundReady) {
+        showWarn(true);
+        return;
+    }
+    playCue('adhan');
+}
+
 function tick() {
     const now = new Date();
     const today = dateKey(now, TIME_ZONE);
@@ -152,6 +261,8 @@ function tick() {
     items.forEach((item) => {
         item.li.classList.toggle('is-next', Boolean(upcoming) && item.key === next.key);
     });
+
+    checkCues(now.getTime(), today, items);
 }
 
 el.copy.addEventListener('click', async () => {
@@ -173,6 +284,7 @@ el.copy.addEventListener('click', async () => {
 el.timesLabel.textContent = `مواقيت اليوم في ${city().name}`;
 buildChips();
 renderRows(true);
+lastTick = 0;
 tick();
 setInterval(tick, 1000);
 

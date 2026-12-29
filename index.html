@@ -19,6 +19,8 @@
 <body>
 <main class="file-card">
   <div class="salati-root">
+    <audio id="adhan-audio" src="./adhan.mp3" preload="auto" playsinline></audio>
+    <audio id="ayah-audio" src="./ayah.mp3" preload="auto" playsinline></audio>
     <img class="salati-wash" src="./backdrop.jpg" alt="" aria-hidden="true">
 
     <header class="salati-hero">
@@ -34,6 +36,15 @@
         <span class="salati-next-name" id="next-name">الظهر</span>
         <span class="salati-next-time"><bdi id="next-time">—</bdi> <span id="next-marker"></span></span>
         <span class="salati-next-count">باقي <bdi dir="ltr" id="next-count">0:00:00</bdi></span>
+
+        <div class="salati-adhan">
+          <div class="salati-adhan-row">
+            <button type="button" class="salati-adhan-btn" id="adhan-btn">اسمع الأذان</button>
+            <button type="button" class="salati-adhan-btn" id="ayah-btn">اسمع الآية</button>
+          </div>
+          <span class="salati-adhan-note">الصوت شغال والتطبيق مفتوح قدامك؛ لو قفلت الشاشة أو قفلت التطبيق، مش هيشتغل.</span>
+          <span class="salati-adhan-warn" id="sound-warn" hidden>دوس في أي حتة على الصفحة عشان الصوت يشتغل، وبعد كده هيشتغل لوحده مع كل صلاة.</span>
+        </div>
       </div>
 
       <section class="group">
@@ -60,11 +71,13 @@
       </section>
 
       <aside class="callout">
-        <span class="callout-title">التنبيه</span>
-        <p class="p">هيوصلك تنبيه قبل كل صلاة من الخمس بـ ١٠ دقايق، كل يوم.</p>
+        <span class="callout-title">الصوت</span>
+        <p class="p">الآية بتتقال قبل كل صلاة بـ١٠ دقايق، والأذان وقت الصلاة نفسها. الاتنين بيشتغلوا والتطبيق مفتوح قدامك؛ لو قفلت الشاشة أو قفلت التطبيق، مفيش صوت.</p>
       </aside>
 
       <p class="closing">المواقيت محسوبة بطريقة الهيئة المصرية العامة للمساحة، بتوقيت القاهرة. آخر تحقق: ٢٩ ديسمبر ٢٠٢٦ على <a href="https://www.islamicfinder.org/world/egypt/361058/alexandria-prayer-time/">IslamicFinder</a> و<a href="https://aladhan.com/prayer-times-api">Aladhan</a>.</p>
+
+      <p class="salati-credit">صورة الكعبة من ويكيميديا كومنز: omar_chatriwala، رخصة <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. والأذان والآية بصوت Aaqib Azeez من <a href="https://commons.wikimedia.org/wiki/File:The_Adhan_-_Muslim_Call_to_Prayer_-_Aaqib_Azeez.mp3">ويكيميديا كومنز</a>، ملكية عامة (CC0).</p>
     </div>
   </div>
 </main>
