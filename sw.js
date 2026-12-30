@@ -1,19 +1,9 @@
-const CACHE = 'salati-v5';
+const CACHE = 'salati-v6';
 
 const SHELL = [
     './',
     './index.html',
-    './style.css',
-    './app.js',
-    './prayer.js',
     './manifest.webmanifest',
-    './backdrop.jpg',
-    './adhan.mp3',
-    './ayah.mp3',
-    './amiri-700.woff2',
-    './cairo-400.woff2',
-    './cairo-600.woff2',
-    './cairo-700.woff2',
     './icon-192.png',
     './icon-512.png',
     './icon-maskable-512.png',
@@ -26,10 +16,7 @@ self.addEventListener('install', (event) => {
         caches.open(CACHE)
             .then((cache) => Promise.all(SHELL.map((url) => (
                 fetch(new Request(url, { cache: 'reload' }))
-                    .then((response) => {
-                        if (response.ok) return cache.put(url, response);
-                        return null;
-                    })
+                    .then((response) => (response.ok ? cache.put(url, response) : null))
                     .catch(() => null)
             ))))
             .then(() => self.skipWaiting())
@@ -47,7 +34,6 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
     const request = event.request;
     if (request.method !== 'GET') return;
-
     const url = new URL(request.url);
     if (url.origin !== self.location.origin) return;
 
