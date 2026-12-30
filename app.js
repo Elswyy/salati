@@ -288,6 +288,19 @@ lastTick = 0;
 tick();
 setInterval(tick, 1000);
 
+/* Keep the clock tied to the device: recompute the moment the app opens or
+   comes back to the front, so a phone that slept never shows a stale next prayer. */
+const resume = () => {
+    lastTick = 0;
+    rowCache = { key: null, items: [], times: null };
+    renderRows(true);
+    tick();
+};
+document.addEventListener('visibilitychange', resume);
+window.addEventListener('focus', resume);
+window.addEventListener('pageshow', resume);
+window.addEventListener('online', resume);
+
 if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});

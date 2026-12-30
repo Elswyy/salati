@@ -1,4 +1,4 @@
-const CACHE = 'salati-v2';
+const CACHE = 'salati-v4';
 
 const SHELL = [
     './',
@@ -24,7 +24,14 @@ const SHELL = [
 self.addEventListener('install', (event) => {
     event.waitUntil(
         caches.open(CACHE)
-            .then((cache) => cache.addAll(SHELL))
+            .then((cache) => Promise.all(SHELL.map((url) => (
+                fetch(new Request(url, { cache: 'reload' }))
+                    .then((response) => {
+                        if (response.ok) return cache.put(url, response);
+                        return null;
+                    })
+                    .catch(() => null)
+            ))))
             .then(() => self.skipWaiting())
     );
 });
@@ -44,9 +51,9 @@ self.addEventListener('fetch', (event) => {
     const url = new URL(request.url);
     if (url.origin !== self.location.origin) return;
 
-    if (request.mode === 'navigate') {
+    if (request.mode === 'navigate' || url.pathname.endsWith('/index.html') || url.pathname.endsWith('/')) {
         event.respondWith(
-            fetch(request)
+            fetch(new Request(request.url, { cache: 'reload', credentials: 'same-origin' }))
                 .then((response) => {
                     const copy = response.clone();
                     caches.open(CACHE).then((cache) => cache.put('./index.html', copy));
@@ -59,14 +66,16 @@ self.addEventListener('fetch', (event) => {
 
     event.respondWith(
         caches.match(request).then((hit) => {
-            if (hit) return hit;
-            return fetch(request).then((response) => {
-                if (response.ok && response.type === 'basic') {
-                    const copy = response.clone();
-                    caches.open(CACHE).then((cache) => cache.put(request, copy));
-                }
-                return response;
-            });
+            const network = fetch(new Request(request, { cache: 'reload' }))
+                .then((response) => {
+                    if (response.ok && response.type === 'basic') {
+                        const copy = response.clone();
+                        caches.open(CACHE).then((cache) => cache.put(request, copy));
+                    }
+                    return response;
+                })
+                .catch(() => hit);
+            return hit || network;
         })
     );
 });
