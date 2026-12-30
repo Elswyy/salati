@@ -1,4 +1,4 @@
-const CACHE = 'salati-v3';
+const CACHE = 'salati-v5';
 
 const SHELL = [
     './',
@@ -51,9 +51,9 @@ self.addEventListener('fetch', (event) => {
     const url = new URL(request.url);
     if (url.origin !== self.location.origin) return;
 
-    if (request.mode === 'navigate') {
+    if (request.mode === 'navigate' || url.pathname.endsWith('/index.html') || url.pathname.endsWith('/')) {
         event.respondWith(
-            fetch(request)
+            fetch(new Request(request.url, { cache: 'reload', credentials: 'same-origin' }))
                 .then((response) => {
                     const copy = response.clone();
                     caches.open(CACHE).then((cache) => cache.put('./index.html', copy));
