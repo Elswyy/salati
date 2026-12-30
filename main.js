@@ -12877,7 +12877,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ] }, group.name)) }),
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "salati-src", children: "\u0646\u0635 \u0627\u0644\u0642\u0631\u0622\u0646 \u0627\u0644\u0643\u0631\u064A\u0645: \u0645\u0634\u0631\u0648\u0639 \u062A\u0646\u0632\u064A\u0644 (tanzil.net)\u060C \u0631\u062E\u0635\u0629 CC BY 3.0. \u0648\u0627\u0644\u0623\u0630\u0643\u0627\u0631 \u0645\u0646 \xAB\u062D\u0635\u0646 \u0627\u0644\u0645\u0633\u0644\u0645\xBB \u0644\u0644\u0642\u062D\u0637\u0627\u0646\u064A." })
         ] }) : null,
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "salati-copyright", children: "\u062C\u0645\u064A\u0639 \u0627\u0644\u062D\u0642\u0648\u0642 \u0645\u062D\u0641\u0648\u0638\u0629 \u0644\u0644\u0645\u0628\u0631\u0645\u062C \u0645\u062D\u0645\u062F \u0627\u0644\u0635\u0627\u0648\u064A" })
+        null
       ] })
     ] }) });
   }
