@@ -1,4 +1,4 @@
-const CACHE = 'salati-v8';
+const CACHE = 'salati-v9';
 
 const SHELL = [
     './',
