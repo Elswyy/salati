@@ -265,7 +265,7 @@ function tick() {
     checkCues(now.getTime(), today, items);
 }
 
-el.copy.addEventListener('click', async () => {
+if (el.copy) el.copy.addEventListener('click', async () => {
     const url = location.origin + location.pathname;
     try {
         await navigator.clipboard.writeText(url);
